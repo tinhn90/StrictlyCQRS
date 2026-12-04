@@ -152,8 +152,10 @@ Pushing a tag `vX.Y.Z` runs CI and publishes the packages to nuget.org with [Tru
 
 ## Sample
 
-`samples/Shop` is a standalone Web API that uses the published packages: commands, queries, notifications,
-validation, a commands-only behavior, and tests. See its README.
+- `samples/Shop`: .NET 8 Web API using the published packages: commands, queries, notifications, validation,
+  a commands-only behavior, and tests.
+- `samples/Shop.Net9`: .NET 9 version with Central Package Management (`Directory.Packages.props`), `.editorconfig`
+  enforced at build, HybridCache query caching behavior, OpenAPI, `IExceptionHandler` and TypedResults.
 
 ## License
 

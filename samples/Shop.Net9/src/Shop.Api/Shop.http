@@ -1,0 +1,30 @@
+# Open in Visual Studio, Rider or VS Code (REST Client) and click "Send Request".
+@host = http://localhost:5090
+
+### Create an order
+# @name create
+POST {{host}}/orders
+Content-Type: application/json
+
+{ "sku": "BOOK-1", "quantity": 2 }
+
+### Invalid order: ValidationBehavior -> 400 problem details
+POST {{host}}/orders
+Content-Type: application/json
+
+{ "sku": "", "quantity": 0 }
+
+### List orders (cached by CachingBehavior; invalidated by Create/Cancel)
+GET {{host}}/orders
+
+### Get one order (cached)
+GET {{host}}/orders/{{create.response.body.id}}
+
+### Cancel it (command without a response) -> 204
+POST {{host}}/orders/{{create.response.body.id}}/cancel
+
+### Cancel an unknown order -> 404 problem details
+POST {{host}}/orders/00000000-0000-0000-0000-000000000001/cancel
+
+### OpenAPI document (.NET 9 built-in)
+GET {{host}}/openapi/v1.json
