@@ -147,7 +147,7 @@ dotnet test -c Release
 dotnet pack -c Release -o artifacts
 ```
 
-Pushing a tag `vX.Y.Z` runs CI and publishes the packages to nuget.org with [Trusted Publishing](https://aka.ms/nuget/trusted-publishing): no API key is stored. It needs a trusted publishing policy on nuget.org for this repository and workflow `ci.yml`, and the repository variable `NUGET_USER` set to the nuget.org username.
+Pushing a tag `vX.Y.Z` runs CI and publishes the packages to nuget.org with [Trusted Publishing](https://aka.ms/nuget/trusted-publishing): no API key is stored. It needs a trusted publishing policy on nuget.org for this repository and workflow `ci.yml`; the nuget.org username is set in the `NuGet/login` step.
 
 ## License
 
