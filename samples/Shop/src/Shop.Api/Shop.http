@@ -1,0 +1,27 @@
+# Open in Visual Studio, Rider or VS Code (REST Client) and click "Send Request".
+@host = http://localhost:5080
+
+### Create an order (valid)
+# @name create
+POST {{host}}/orders
+Content-Type: application/json
+
+{ "sku": "BOOK-1", "quantity": 2 }
+
+### Create an order (invalid: ValidationBehavior returns 400)
+POST {{host}}/orders
+Content-Type: application/json
+
+{ "sku": "", "quantity": 0 }
+
+### List orders
+GET {{host}}/orders
+
+### Get one order
+GET {{host}}/orders/{{create.response.body.id}}
+
+### Cancel it (command without a response)
+POST {{host}}/orders/{{create.response.body.id}}/cancel
+
+### Cancel an order that does not exist (404)
+POST {{host}}/orders/00000000-0000-0000-0000-000000000001/cancel
