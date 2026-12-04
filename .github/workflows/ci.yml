@@ -28,7 +28,15 @@ jobs:
       - name: Pack
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
-            dotnet pack Strictly.CQRS.sln -c Release -o artifacts -p:Version="${GITHUB_REF_NAME#v}"
+            # Tag v1.2.3 or v1.2.3-preview -> package version 1.2.3[-preview]. Also accepts "v.1.2.3".
+            VERSION="${GITHUB_REF_NAME#v}"
+            VERSION="${VERSION#.}"
+            if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+              echo "::error::Tag '$GITHUB_REF_NAME' is not a version tag. Use v<major>.<minor>.<patch>[-suffix], e.g. v0.1.0-preview."
+              exit 1
+            fi
+            echo "Packing version $VERSION"
+            dotnet pack Strictly.CQRS.sln -c Release -o artifacts -p:Version="$VERSION"
           else
             dotnet pack Strictly.CQRS.sln -c Release -o artifacts
           fi
