@@ -15,8 +15,8 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>cqrs;mediator;mediatr;command;query;handler;pipeline</PackageTags>
-    <PackageProjectUrl>https://github.com/tinhn90/StricklyCQRS</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/tinhn90/StricklyCQRS</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/tinhn90/strictlyCQRS</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/tinhn90/strictlyCQRS</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <IncludeSymbols>true</IncludeSymbols>
