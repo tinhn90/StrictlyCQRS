@@ -5,9 +5,9 @@
   </PropertyGroup>
 
   <ItemGroup Label="Strictly.CQRS">
-    <PackageVersion Include="Strictly.CQRS" Version="0.1.0-preview" />
-    <PackageVersion Include="Strictly.CQRS.Abstractions" Version="0.1.0-preview" />
-    <PackageVersion Include="Strictly.CQRS.FluentValidation" Version="0.1.0-preview" />
+    <PackageVersion Include="Strictly.CQRS" Version="0.2.0-preview" />
+    <PackageVersion Include="Strictly.CQRS.Abstractions" Version="0.2.0-preview" />
+    <PackageVersion Include="Strictly.CQRS.FluentValidation" Version="0.2.0-preview" />
   </ItemGroup>
 
   <ItemGroup Label="Application">

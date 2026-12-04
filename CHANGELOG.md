@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0-preview
+
+- Go to Definition on a generated `Send` overload now opens the handler's `Handle` method directly: the generated
+  declaration is mapped to it with a `#line` directive, the way Razor maps generated code back to `.razor` files.
+  Works where the IDE honors `#line` mappings for navigation; elsewhere the generated overload still links to the handler.
+- Shorter generated file.
+
 ## 0.1.0-preview
 
 First preview.

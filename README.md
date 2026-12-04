@@ -67,7 +67,9 @@ app.MapPost("/orders", (CreateOrder cmd, ISender sender, CancellationToken ct) =
 `Strictly.CQRS.Abstractions` ships a source generator. For every handler in your project it generates a `Send` overload
 taking the exact request type. The compiler picks it over the generic one, and its documentation links to the handler:
 
-- **F12 / Go to Definition** on `Send` opens the generated overload, whose doc comment links to `CreateOrderHandler`: one click away.
+- **F12 / Go to Definition** on `Send` opens the handler's `Handle` method: the generated overload's declaration is
+  mapped to it with `#line`, like Razor does. If your IDE ignores that mapping, F12 opens the generated overload, whose
+  doc comment links to `CreateOrderHandler` (Ctrl+Click it).
 - **Hover** over `Send`: the tooltip says *"handled by CreateOrderHandler"*, and the link is clickable.
 - **F12 on the request type** (`CreateOrder`): the handler is right below, because of the same-file convention (STRICT001).
 

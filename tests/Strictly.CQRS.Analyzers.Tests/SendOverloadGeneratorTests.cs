@@ -89,6 +89,50 @@ public class SendOverloadGeneratorTests
         Assert.Contains("T:App.Orders.CreateOrderHandler", xml);
     }
 
+    [Theory]
+    [InlineData(0, "public Task<int> Handle(CreateOrder command")]
+    [InlineData(1, "public Task Handle(CancelOrder command")]
+    [InlineData(2, "public Task<string?> Handle(GetOrder query")]
+    public void Go_to_definition_on_Send_lands_on_the_handlers_Handle_method(int callIndex, string handleLine)
+    {
+        var run = CompilationHelper.RunGenerator(Usings, ("Orders.cs", Orders), ("Caller.cs", Caller));
+
+        var target = run.SendTarget("Caller.cs", callIndex);
+        var mapped = target.Locations.Single().GetMappedLineSpan();
+
+        Assert.True(mapped.HasMappedPath);
+        Assert.Equal("Orders.cs", mapped.Path);
+        var lines = Orders.Split('\n');
+        var expectedLine = Array.FindIndex(lines, l => l.Contains(handleLine, StringComparison.Ordinal));
+        Assert.Equal(expectedLine, mapped.StartLinePosition.Line);
+        Assert.Equal(lines[expectedLine].IndexOf("Handle(", StringComparison.Ordinal), mapped.StartLinePosition.Character);
+    }
+
+    [Fact]
+    public void Explicit_interface_implementations_are_mapped_too()
+    {
+        const string source = """
+            using Strictly.CQRS;
+            namespace App;
+            public sealed record A : IQuery<int>;
+            public sealed class AHandler : IQueryHandler<A, int>
+            {
+                Task<int> IQueryHandler<A, int>.Handle(A query, CancellationToken cancellationToken) => Task.FromResult(1);
+            }
+            public static class Use
+            {
+                public static Task<int> Run(ISender sender) => sender.Send(new A());
+            }
+            """;
+
+        var run = CompilationHelper.RunGenerator(Usings, ("A.cs", source));
+
+        Assert.Empty(CompilationHelper.Problems(run.Compilation));
+        var mapped = run.SendTarget("A.cs").Locations.Single().GetMappedLineSpan();
+        Assert.Equal("A.cs", mapped.Path);
+        Assert.Equal(5, mapped.StartLinePosition.Line);
+    }
+
     [Fact]
     public void Void_commands_return_unit()
     {
