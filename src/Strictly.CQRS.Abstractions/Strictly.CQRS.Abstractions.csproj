@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(StrictlyTargetFrameworks)</TargetFrameworks>
+    <RootNamespace>Strictly.CQRS</RootNamespace>
+    <Description>Contracts for Strictly.CQRS: commands, queries, handlers, notifications and pipeline behaviors. Reference this package from Domain/Application projects. Ships a source generator that makes "Go to Definition" on Send(...) lead to the request's handler.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Strictly.CQRS.Analyzers\Strictly.CQRS.Analyzers.csproj"
+                      ReferenceOutputAssembly="false"
+                      PrivateAssets="all" />
+    <None Include="..\Strictly.CQRS.Analyzers\bin\$(Configuration)\netstandard2.0\Strictly.CQRS.Analyzers.dll"
+          Pack="true"
+          PackagePath="analyzers/dotnet/cs"
+          Visible="false" />
+  </ItemGroup>
+</Project>

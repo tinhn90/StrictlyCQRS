@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(StrictlyTargetFrameworks)</TargetFrameworks>
+    <Description>FluentValidation pipeline behavior for Strictly.CQRS: validates every command and query with its IValidator&lt;T&gt; implementations before the handler runs.</Description>
+    <PackageTags>$(PackageTags);fluentvalidation;validation</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Strictly.CQRS\Strictly.CQRS.csproj" />
+    <PackageReference Include="FluentValidation" />
+  </ItemGroup>
+</Project>

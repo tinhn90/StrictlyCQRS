@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(StrictlyTargetFrameworks)</TargetFrameworks>
+    <Description>A small, fast CQRS mediator for .NET with a MediatR-like API: commands, queries, notifications, pipeline behaviors and assembly scanning for Microsoft.Extensions.DependencyInjection.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- PrivateAssets="none": the source generator in Abstractions must also reach projects that only reference Strictly.CQRS. -->
+    <ProjectReference Include="..\Strictly.CQRS.Abstractions\Strictly.CQRS.Abstractions.csproj" PrivateAssets="none" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Strictly.CQRS.Tests" />
+  </ItemGroup>
+</Project>
