@@ -10,7 +10,7 @@ A small, fast CQRS mediator for .NET 8 and .NET 9 with a MediatR-like API, and o
 | `Strictly.CQRS.FluentValidation` | Optional: validates requests with FluentValidation before the handler runs. |
 
 ```bash
-dotnet add package Strictly.CQRS --prerelease
+dotnet add package Strictly.CQRS
 ```
 
 ## Commands and queries

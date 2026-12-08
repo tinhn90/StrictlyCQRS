@@ -1,6 +1,6 @@
 # Shop.Net9: ví dụ Strictly.CQRS trên .NET 9
 
-Web API quản lý đơn hàng dùng [Strictly.CQRS](https://www.nuget.org/packages/Strictly.CQRS) `0.3.0-preview` từ nuget.org,
+Web API quản lý đơn hàng dùng [Strictly.CQRS](https://www.nuget.org/packages/Strictly.CQRS) `1.0.1` từ nuget.org,
 dựng theo cách tổ chức một solution .NET 9 thật. Thư mục này độc lập: copy ra làm repo riêng được.
 
 ## Cấu hình solution
