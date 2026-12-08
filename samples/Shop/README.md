@@ -38,7 +38,7 @@ dotnet test
 
 1. Mở solution, build một lần (để IDE nạp source generator).
 2. Trong `src/Shop.Api/Program.cs`, đặt con trỏ vào chữ `Send` ở dòng `sender.Send(command, ct)` và bấm **F12**:
-   mở ra overload được sinh, doc comment ghi *handled by `CreateOrderHandler`*, bấm vào là tới handler.
+   mở ra overload được sinh. Ngay trên `Send` có `[HandledBy(typeof(CreateOrderHandler))]`: Ctrl+Click (hoặc F12) vào `CreateOrderHandler` là tới handler.
 3. Rê chuột lên `Send`: tooltip hiện tên handler, bấm được.
 4. F12 vào `CreateOrder`: handler nằm ngay dưới trong cùng file.
 
