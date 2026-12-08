@@ -1,6 +1,6 @@
 # Shop: ví dụ dùng Strictly.CQRS
 
-Web API nhỏ quản lý đơn hàng, dùng package [Strictly.CQRS](https://www.nuget.org/packages/Strictly.CQRS) bản `0.3.0-preview` từ nuget.org.
+Web API nhỏ quản lý đơn hàng, dùng package [Strictly.CQRS](https://www.nuget.org/packages/Strictly.CQRS) bản `1.0.1` từ nuget.org.
 Thư mục này độc lập, có thể copy ra làm repo riêng.
 
 ## Cấu trúc
