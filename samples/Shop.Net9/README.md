@@ -1,6 +1,6 @@
 # Shop.Net9: ví dụ Strictly.CQRS trên .NET 9
 
-Web API quản lý đơn hàng dùng [Strictly.CQRS](https://www.nuget.org/packages/Strictly.CQRS) `0.2.0-preview` từ nuget.org,
+Web API quản lý đơn hàng dùng [Strictly.CQRS](https://www.nuget.org/packages/Strictly.CQRS) `0.3.0-preview` từ nuget.org,
 dựng theo cách tổ chức một solution .NET 9 thật. Thư mục này độc lập: copy ra làm repo riêng được.
 
 ## Cấu hình solution
@@ -54,7 +54,7 @@ dotnet test
 
 1. Build một lần để IDE nạp source generator.
 2. Trong `Endpoints/OrderEndpoints.cs`, đặt con trỏ vào `Send` trong `sender.Send(command, ct)` và bấm **F12**:
-   mở overload được sinh, doc comment ghi *handled by `CreateOrderHandler`*, bấm vào là tới handler.
+   mở overload được sinh. Ngay trên `Send` có `[HandledBy(typeof(CreateOrderHandler))]`: Ctrl+Click (hoặc F12) vào `CreateOrderHandler` là tới handler.
 3. Rê chuột lên `Send`: tooltip hiện tên handler.
 
 ## Thử analyzer và .editorconfig

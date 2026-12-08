@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0-preview
+
+- Each generated `Send` overload carries `[HandledBy(typeof(TheHandler))]` (new `HandledByAttribute` in Abstractions):
+  F12 on `Send` opens the generated overload, and Ctrl+Click / F12 on the handler type right above it opens the handler.
+  Works the same in Visual Studio, VS Code and Rider.
+- Removed the `#line` mapping added in 0.2.0-preview: neither Rider nor the Roslyn language server (VS Code) follows it
+  for Go to Definition, and it put absolute paths into generated code.
+
 ## 0.2.0-preview
 
 - Go to Definition on a generated `Send` overload now opens the handler's `Handle` method directly: the generated

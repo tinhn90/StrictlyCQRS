@@ -89,48 +89,36 @@ public class SendOverloadGeneratorTests
         Assert.Contains("T:App.Orders.CreateOrderHandler", xml);
     }
 
-    [Theory]
-    [InlineData(0, "public Task<int> Handle(CreateOrder command")]
-    [InlineData(1, "public Task Handle(CancelOrder command")]
-    [InlineData(2, "public Task<string?> Handle(GetOrder query")]
-    public void Go_to_definition_on_Send_lands_on_the_handlers_Handle_method(int callIndex, string handleLine)
+    [Fact]
+    public void Send_is_marked_with_the_handler_type_in_code()
     {
         var run = CompilationHelper.RunGenerator(Usings, ("Orders.cs", Orders), ("Caller.cs", Caller));
+        var text = run.GeneratedText("CreateOrderStrictlySendExtensions.g.cs");
 
-        var target = run.SendTarget("Caller.cs", callIndex);
-        var mapped = target.Locations.Single().GetMappedLineSpan();
+        Assert.Contains("[global::Strictly.CQRS.HandledBy(typeof(global::App.Orders.CreateOrderHandler))]", text);
+        Assert.DoesNotContain("#line", text);
 
-        Assert.True(mapped.HasMappedPath);
-        Assert.Equal("Orders.cs", mapped.Path);
-        var lines = Orders.Split('\n');
-        var expectedLine = Array.FindIndex(lines, l => l.Contains(handleLine, StringComparison.Ordinal));
-        Assert.Equal(expectedLine, mapped.StartLinePosition.Line);
-        Assert.Equal(lines[expectedLine].IndexOf("Handle(", StringComparison.Ordinal), mapped.StartLinePosition.Character);
+        var attribute = Assert.Single(run.SendTarget("Caller.cs").GetAttributes(), a => a.AttributeClass?.Name == "HandledByAttribute");
+        Assert.Equal("CreateOrderHandler", ((INamedTypeSymbol)attribute.ConstructorArguments[0].Value!).Name);
     }
 
     [Fact]
-    public void Explicit_interface_implementations_are_mapped_too()
+    public void Private_nested_handlers_get_no_attribute_but_still_compile()
     {
         const string source = """
             using Strictly.CQRS;
             namespace App;
-            public sealed record A : IQuery<int>;
-            public sealed class AHandler : IQueryHandler<A, int>
+            public sealed record Q : IQuery<int>;
+            public static class Container
             {
-                Task<int> IQueryHandler<A, int>.Handle(A query, CancellationToken cancellationToken) => Task.FromResult(1);
-            }
-            public static class Use
-            {
-                public static Task<int> Run(ISender sender) => sender.Send(new A());
+                private sealed class Hidden : IQueryHandler<Q, int> { public Task<int> Handle(Q query, CancellationToken cancellationToken) => Task.FromResult(1); }
             }
             """;
 
-        var run = CompilationHelper.RunGenerator(Usings, ("A.cs", source));
+        var run = CompilationHelper.RunGenerator(Usings, ("Q.cs", source));
 
         Assert.Empty(CompilationHelper.Problems(run.Compilation));
-        var mapped = run.SendTarget("A.cs").Locations.Single().GetMappedLineSpan();
-        Assert.Equal("A.cs", mapped.Path);
-        Assert.Equal(5, mapped.StartLinePosition.Line);
+        Assert.DoesNotContain("HandledBy", run.GeneratedText("QStrictlySendExtensions.g.cs"));
     }
 
     [Fact]

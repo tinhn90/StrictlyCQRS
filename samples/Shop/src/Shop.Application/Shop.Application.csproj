@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <!-- Contracts + source generator + analyzers. The Application layer only needs this package. -->
-    <PackageReference Include="Strictly.CQRS.Abstractions" Version="0.2.0-preview" />
+    <PackageReference Include="Strictly.CQRS.Abstractions" Version="0.3.0-preview" />
     <PackageReference Include="FluentValidation" Version="11.11.0" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
   </ItemGroup>

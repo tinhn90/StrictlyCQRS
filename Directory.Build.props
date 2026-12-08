@@ -9,7 +9,7 @@
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true' or '$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
 
     <!-- Package metadata -->
-    <Version>0.2.0-preview</Version>
+    <Version>0.3.0-preview</Version>
     <Authors>tinhn90</Authors>
     <Copyright>Copyright (c) tinhn90</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

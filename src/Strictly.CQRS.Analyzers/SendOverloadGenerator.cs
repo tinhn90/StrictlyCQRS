@@ -82,7 +82,7 @@ namespace Strictly.CQRS.Analyzers
                     HandlerCref: handler.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat),
                     HandlerName: handler.Name,
                     KindText: kind == HandlerKind.Query ? "query" : "command",
-                    HandleLocation: HandleMethodLocation(handler, iface)));
+                    HandlerAccessible: IsAccessibleForTypeof(handler)));
             }
 
             return builder.ToImmutable();
@@ -115,26 +115,17 @@ namespace Strictly.CQRS.Analyzers
             sb.Append(indent).AppendLine("    /// <param name=\"cancellationToken\">The cancellation token.</param>");
             sb.Append(indent).Append("    /// <returns>The response of <see cref=\"").Append(m.HandlerCref).AppendLine("\"/>.</returns>");
 
-            var declaration = indent + "    public static global::System.Threading.Tasks.Task<" + m.ResponseFullName +
-                "> Send(this global::Strictly.CQRS.ISender sender, " + m.RequestFullName +
-                " request, global::System.Threading.CancellationToken cancellationToken = default)";
-
-            // Map the declaration of Send to the handler's Handle method, the way Razor maps generated code back to .razor
-            // files: "Go to Definition" on Send then opens the handler instead of this file.
-            if (m.HandleLocation is { } h)
+            // Code, not a comment: Ctrl+Click / Go to Definition on the handler type opens the handler in every IDE.
+            if (m.HandlerAccessible)
             {
-                var sendColumn = declaration.IndexOf("> Send(", StringComparison.Ordinal) + 3; // 1-based column of "Send"
-                sb.Append("#line (").Append(h.StartLine).Append(", ").Append(h.StartColumn).Append(") - (")
-                  .Append(h.EndLine).Append(", ").Append(h.EndColumn).Append(") ").Append(sendColumn)
-                  .Append(" \"").Append(h.Path).AppendLine("\"");
+                sb.Append(indent).Append("    [global::Strictly.CQRS.HandledBy(typeof(").Append(m.HandlerCref).AppendLine("))]");
             }
 
-            sb.AppendLine(declaration);
-            if (m.HandleLocation is not null) sb.AppendLine("#line hidden");
-
+            sb.Append(indent).Append("    public static global::System.Threading.Tasks.Task<").Append(m.ResponseFullName)
+              .Append("> Send(this global::Strictly.CQRS.ISender sender, ").Append(m.RequestFullName)
+              .AppendLine(" request, global::System.Threading.CancellationToken cancellationToken = default)");
             sb.Append(indent).Append("        => (sender ?? throw new global::System.ArgumentNullException(nameof(sender))).Dispatch<")
               .Append(m.ResponseFullName).AppendLine(">(request, cancellationToken);");
-            if (m.HandleLocation is not null) sb.AppendLine("#line default");
             sb.Append(indent).AppendLine("}");
             if (m.Namespace.Length > 0) sb.AppendLine("}");
             return sb.ToString();
@@ -142,24 +133,14 @@ namespace Strictly.CQRS.Analyzers
 
         private static string Plain(string fullyQualified) => fullyQualified.Replace("global::", string.Empty);
 
-        private static SourceSpan? HandleMethodLocation(INamedTypeSymbol handler, INamedTypeSymbol handlerInterface)
+        private static bool IsAccessibleForTypeof(INamedTypeSymbol handler)
         {
-            var interfaceMethod = handlerInterface.GetMembers("Handle").OfType<IMethodSymbol>().FirstOrDefault();
-            if (interfaceMethod is null) return null;
-            var implementation = handler.FindImplementationForInterfaceMember(interfaceMethod) as IMethodSymbol;
-            var location = implementation?.Locations.FirstOrDefault(l => l.IsInSource);
-            if (location is null || location.SourceTree is not { FilePath.Length: > 0 }) return null;
+            for (INamedTypeSymbol? t = handler; t is not null; t = t.ContainingType)
+            {
+                if (t.DeclaredAccessibility is Accessibility.Private or Accessibility.Protected or Accessibility.ProtectedAndInternal) return false;
+            }
 
-            var path = location.SourceTree.FilePath;
-            if (path.IndexOf('"') >= 0 || path.IndexOf('\n') >= 0) return null;
-
-            var span = location.GetLineSpan();
-            return new SourceSpan(
-                path,
-                span.StartLinePosition.Line + 1,
-                span.StartLinePosition.Character + 1,
-                span.EndLinePosition.Line + 1,
-                span.EndLinePosition.Character + 1);
+            return true;
         }
 
         private static bool HasGenericContainer(INamedTypeSymbol type)
@@ -222,9 +203,6 @@ namespace Strictly.CQRS.Analyzers
             string HandlerCref,
             string HandlerName,
             string KindText,
-            SourceSpan? HandleLocation);
-
-        /// <summary>Where the handler's Handle method for one request is declared, as #line wants it (1-based).</summary>
-        private sealed record SourceSpan(string Path, int StartLine, int StartColumn, int EndLine, int EndColumn);
+            bool HandlerAccessible);
     }
 }
